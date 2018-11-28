@@ -133,5 +133,37 @@ code + name + kartID + date + time + district + ts_count + uch_count +
 ![](https://github.com/moevm/nosql2018-worst_accidents/blob/master/DataModel/rel%20ER-Diagram.png)
 
 ### Оценка объема хранимой информации
+int ~ 4 байта
+string ~ 24 байта
+
+UchInfo:
+uchId (int) + role + [S] NPDD + gender + state
+
+[P] UchDtpinTS:
+tsId (int) + uchId + 
++ TSInfo:
+tsId + type + marka + model + g_v + color
+
+[M1] TSInDtp:
+dtpId (int) + tsId
+
+[M2] UchInDtp:
+dtpId + uchId
+
+[N] DtpInfo:
+dtpId + [L] sdor + [F] ndu + light + longitude + latitude
+
+Accident:
+code + name + kartID + date + time + district + ts_count + uch_count
+
+[A] AccidentByRegion:
+code + KartId
+
+Region:
+code + name
+
+Итого:
+48 + A * (24+24) + (24+24+24+24+24+24+4+4) + N * (4+L * 24+F * 24+24+24+24) + M1 * (4+4) + M2 * (4+4) + P * (4+24+4+24+24+24+24+24) + (4+24+ S * 24+24+24)
 
 ## Вывод
+Для рассматриваемой задачи NoSQL модель данных предпочтительнее SQL модели в плане сложности запросов к БД и скорости их выполнения, причем затрачиваемое количество памяти будет меньше. Это связано с тем, что появляется большое дублирование полей для связи таблиц.
