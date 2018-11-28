@@ -62,7 +62,7 @@ code + name + kartID + date + time + district + ts_count + uch_count +
 [K] ts_info: type + g_v + model + marka + color + 
 [P] uch_info: role + [S] NPDD + gender + state
 
-((((P*(24 + S*24 + 24 + 24))+K*(24+4+24+24+24))+N*(L*24+F*24+24+24+24))+24+24+24+24+24+24+4+4)
+((((P * (24 + S * 24 + 24 + 24))+K * (24+4+24+24+24))+N * (L * 24+F * 24+24+24+24))+24+24+24+24+24+24+4+4)
 
 
 ### Примеры запросов 
