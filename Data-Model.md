@@ -78,6 +78,20 @@ Cодержит документы типа Accident
 
 Размер коллекции для 5 лет (2014-2018 года) для 85 регионов: 85 * 5 * 2000 * 1350 = 1 147 500 000 байт (примерно 1 Гб)
 
+Коллекция "region":
+name + code = 48 байт
+
+Коллекция "types":
+typeName = 24 байта
+
+Коллекция "accidents":
+code + name + kartID + date + time + district + ts_count + uch_count + 
+[N] dtp_info: [L] sdor + [F] ndu + light + longitude + latitude + 
+[K] ts_info: type + g_v + model + marka + color + 
+[P] uch_info: role + [S] NPDD + gender + state
+
+Формула для расчета: ((((P * (24 + S * 24 + 24 + 24))+K * (24+4+24+24+24))+N * (L * 24+F * 24+24+24+24))+24+24+24+24+24+24+4+4)
+
 ### Примеры запросов 
 * Запрос для получения всех регионов
 > db.regions.find({})
